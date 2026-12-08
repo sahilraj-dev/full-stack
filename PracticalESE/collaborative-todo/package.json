@@ -1,0 +1,13 @@
+{
+  "name": "collaborative-todo",
+  "version": "1.0.0",
+  "description": "Collaborative To-Do list with live updates, online presence indicators, and disconnect resynchronisation",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/sync.test.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

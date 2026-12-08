@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Collaborative To-Do List</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>Collaborative To-Do List</h1>
+          <p class="subtitle">
+            Live WebSocket sync, online presence, and missed-update resynchronisation
+          </p>
+        </div>
+        <div class="status-controls">
+          <span id="connection-badge" class="badge badge-connecting">Connecting...</span>
+          <span id="seq-badge" class="badge badge-neutral">Seq #0</span>
+          <button id="toggle-connection-btn" type="button" class="btn btn-secondary">
+            Simulate Disconnect
+          </button>
+        </div>
+      </header>
+
+      <section id="resync-banner" class="resync-banner hidden" role="status" aria-live="polite">
+        <span id="resync-message"></span>
+        <button id="dismiss-resync-btn" type="button" class="btn-link">Dismiss</button>
+      </section>
+
+      <div class="layout-grid">
+        <section class="card todo-panel">
+          <div class="counts-bar" aria-label="Task counts">
+            <div class="count-pill">
+              <span class="count-label">Total</span>
+              <strong id="count-total">0</strong>
+            </div>
+            <div class="count-pill">
+              <span class="count-label">Active</span>
+              <strong id="count-active">0</strong>
+            </div>
+            <div class="count-pill">
+              <span class="count-label">Completed</span>
+              <strong id="count-completed">0</strong>
+            </div>
+            <div class="count-pill count-pill-highlight">
+              <span class="count-label">Last Missed</span>
+              <strong id="count-missed">0</strong>
+            </div>
+          </div>
+
+          <form id="add-todo-form" class="add-form">
+            <input
+              id="todo-input"
+              type="text"
+              placeholder="Add a collaborative task..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="btn btn-primary">Add Task</button>
+          </form>
+
+          <ul id="todo-list" class="todo-list"></ul>
+          <p id="empty-state" class="empty-state hidden">No tasks yet. Add one above!</p>
+        </section>
+
+        <aside class="sidebar">
+          <section class="card">
+            <h2>Your Profile</h2>
+            <form id="name-form" class="name-form">
+              <input
+                id="name-input"
+                type="text"
+                maxlength="32"
+                placeholder="Display name"
+                aria-label="Your display name"
+              />
+              <button type="submit" class="btn btn-secondary">Update</button>
+            </form>
+          </section>
+
+          <section class="card">
+            <div class="section-header">
+              <h2>Online Presence</h2>
+              <span id="online-count" class="badge badge-online">0 online</span>
+            </div>
+            <ul id="presence-list" class="presence-list"></ul>
+          </section>
+
+          <section class="card">
+            <h2>Live Activity Log</h2>
+            <ul id="activity-log" class="activity-log"></ul>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
